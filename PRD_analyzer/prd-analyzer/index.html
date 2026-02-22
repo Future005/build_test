@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PRD Analyzer — Instant AI-Powered PRD Review</title>
+    <meta name="description"
+        content="Paste your Product Requirements Document and get an instant, brutally honest AI review. Scored across 10 dimensions by a Senior PM bot. Free, no signup." />
+    <meta name="theme-color" content="#6366F1" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="PRD Analyzer — AI-Powered PRD Review" />
+    <meta property="og:description" content="Paste your PRD. Get a brutally honest review in 10 seconds." />
+    <meta property="og:type" content="website" />
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>" />
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <header>
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="container navbar-inner">
+                <a href="/" class="logo" aria-label="PRD Analyzer home">
+                    <div class="logo-icon" aria-hidden="true">📋</div>
+                    <span class="logo-text">PRD Analyzer</span>
+                </a>
+                <div class="nav-actions">
+                    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="btn btn-ghost"
+                        id="get-key-link">
+                        🔑 Get API Key
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ── HERO ── -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-badge">
+                    <span class="dot" aria-hidden="true"></span>
+                    Powered by Gemini AI
+                </div>
+                <h1 class="hero-title" id="hero-title">
+                    Your PRD, <span>brutally reviewed.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Paste your Product Requirements Document and get instant, scored feedback across 10 dimensions —
+                    gaps, risks, and rewrites included.
+                </p>
+            </div>
+        </section>
+
+        <div class="container">
+
+            <!-- ── SETTINGS PANEL ── -->
+            <div class="settings-bar">
+                <div class="settings-panel" id="settings-panel" role="region" aria-label="Settings">
+                    <div class="settings-header" id="settings-header" role="button" tabindex="0" aria-expanded="false"
+                        aria-controls="settings-body">
+                        <div class="settings-header-left">
+                            <span aria-hidden="true">⚙️</span> Settings
+                        </div>
+                        <span class="settings-chevron" aria-hidden="true">▼</span>
+                    </div>
+                    <div class="settings-body" id="settings-body">
+                        <div class="settings-content">
+                            <div class="settings-field" style="grid-column: 1 / -1;">
+                                <label for="api-key">Gemini API Key <span style="color: var(--danger)">*</span></label>
+                                <div class="api-key-wrapper">
+                                    <input type="password" id="api-key" placeholder="AIza..." autocomplete="off"
+                                        aria-describedby="api-key-hint" />
+                                    <button class="toggle-key-btn" id="toggle-key" type="button"
+                                        aria-label="Toggle key visibility">👁️</button>
+                                </div>
+                                <span id="api-key-hint" style="font-size:11px; color: var(--text-muted);">
+                                    Your key is stored locally in your browser only. <a
+                                        href="https://aistudio.google.com/apikey" target="_blank"
+                                        style="color: var(--accent-light)">Get a free key →</a>
+                                </span>
+                            </div>
+                            <div class="settings-field">
+                                <label for="model-select">Model</label>
+                                <select id="model-select" aria-label="Select AI model">
+                                    <option value="gemini-2.0-flash">gemini-2.0-flash (Fast)</option>
+                                    <option value="gemini-1.5-pro">gemini-1.5-pro (Deep)</option>
+                                    <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+                                </select>
+                            </div>
+                            <div class="settings-field">
+                                <label for="depth-select">Analysis Depth</label>
+                                <select id="depth-select" aria-label="Select analysis depth">
+                                    <option value="deep">Deep Review</option>
+                                    <option value="quick">Quick Scan</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── INPUT SECTION ── -->
+            <section class="input-section" aria-labelledby="input-label">
+                <label for="prd-textarea" class="sr-only" id="input-label">Paste your PRD</label>
+
+                <!-- Error Panel -->
+                <div class="error-panel" id="error-panel" role="alert" aria-live="polite">
+                    <span class="error-icon" aria-hidden="true">❌</span>
+                    <div class="error-content">
+                        <h4>Error</h4>
+                        <p>Something went wrong.</p>
+                    </div>
+                </div>
+
+                <div class="textarea-wrapper">
+                    <textarea id="prd-textarea" class="prd-textarea"
+                        placeholder="Paste your PRD here — problem statement, user stories, success metrics, anything you have..."
+                        aria-label="PRD content" aria-describedby="word-count" spellcheck="false"></textarea>
+                </div>
+
+                <div class="textarea-footer">
+                    <span class="word-count" id="word-count" aria-live="polite">0 words</span>
+                    <div class="textarea-actions">
+                        <a href="#" id="load-sample"
+                            style="font-size:12px; color: var(--text-muted); text-decoration: none; transition: color 0.2s;"
+                            onmouseover="this.style.color='var(--accent-light)'"
+                            onmouseout="this.style.color='var(--text-muted)'">
+                            Load sample PRD
+                        </a>
+                        <button class="btn btn-ghost" id="clear-btn" aria-label="Clear textarea">Clear</button>
+                    </div>
+                </div>
+
+                <div class="input-actions" style="margin-top:14px;">
+                    <input type="file" id="file-input" accept=".txt,.docx,.pdf" aria-label="Upload PRD file" />
+                    <label for="file-input" class="file-upload-label" role="button" tabindex="0">
+                        📎 Upload File
+                    </label>
+                    <span class="file-name-display" id="file-name" aria-live="polite"></span>
+                    <button class="btn btn-primary btn-lg" id="analyze-btn" aria-label="Analyze PRD"
+                        aria-describedby="shortcut-hint" disabled>
+                        <span id="btn-text">Analyze PRD →</span>
+                    </button>
+                </div>
+                <p id="shortcut-hint" style="font-size:11px; color: var(--text-dim); margin-top:8px; text-align:right;">
+                    <kbd
+                        style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:10px;">⌘</kbd>
+                    +
+                    <kbd
+                        style="background:var(--bg-elevated); border:1px solid var(--border); border-radius:4px; padding:1px 5px; font-size:10px;">Enter</kbd>
+                    to analyze
+                </p>
+            </section>
+
+            <!-- ── LOADING STATE ── -->
+            <div class="loading-state" id="loading-state" role="status" aria-live="polite"
+                aria-label="Loading analysis">
+                <div class="spinner-ring" aria-hidden="true"></div>
+                <p class="loading-message" id="loading-message">Reading your PRD...</p>
+            </div>
+
+            <!-- ── EMPTY STATE ── -->
+            <section class="empty-state" id="empty-state" aria-label="Feature highlights">
+                <div class="empty-card">
+                    <span class="empty-card-icon" aria-hidden="true">📊</span>
+                    <h3>Scored Analysis</h3>
+                    <p>10 sections scored individually — Problem Statement, User Stories, KPIs, Risks, and more.</p>
+                </div>
+                <div class="empty-card">
+                    <span class="empty-card-icon" aria-hidden="true">💡</span>
+                    <h3>Actionable Suggestions</h3>
+                    <p>Not generic advice. Specific, copy-paste-ready fixes for every weak section.</p>
+                </div>
+                <div class="empty-card">
+                    <span class="empty-card-icon" aria-hidden="true">⚡</span>
+                    <h3>Instant Results</h3>
+                    <p>No waiting, no signup, no cost. Just paste and click Analyze.</p>
+                </div>
+            </section>
+
+            <!-- ── RESULTS ── -->
+            <section id="results-section" aria-labelledby="results-title" aria-live="polite">
+                <h2 class="sr-only" id="results-title">Analysis Results</h2>
+
+                <!-- Overall Score Card -->
+                <div class="score-hero" role="region" aria-label="Overall score">
+                    <div class="score-ring-wrapper" aria-hidden="true">
+                        <svg class="score-ring" viewBox="0 0 160 160" aria-hidden="true">
+                            <circle class="score-ring-bg" cx="80" cy="80" r="70" />
+                            <circle class="score-ring-fill" id="score-ring-fill" cx="80" cy="80" r="70" />
+                        </svg>
+                        <div class="score-number-wrapper">
+                            <span class="score-number" id="score-number" aria-live="polite">0</span>
+                            <span class="score-max" aria-hidden="true">/100</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="score-label" id="score-label"></span>
+                    </div>
+                    <p class="score-summary" id="score-summary"></p>
+                    <div class="score-badges">
+                        <span class="score-badge strengths" id="badge-strengths">✅ 0 Strengths</span>
+                        <span class="score-badge gaps" id="badge-gaps">🔴 0 Gaps</span>
+                        <span class="score-badge risks" id="badge-risks">⚠️ 0 Risks</span>
+                    </div>
+                </div>
+
+                <!-- Section Cards -->
+                <p class="section-heading">Section Breakdown</p>
+                <div class="sections-grid" id="sections-grid" role="list" aria-label="Section scores"></div>
+
+                <!-- Bottom Panels -->
+                <div class="bottom-panels">
+                    <nav class="tabs-nav" role="tablist" aria-label="Analysis panels">
+                        <button class="tab-btn active" data-tab="strengths" role="tab" aria-selected="true"
+                            id="tab-strengths">✅ Strengths</button>
+                        <button class="tab-btn" data-tab="gaps" role="tab" aria-selected="false" id="tab-gaps">🔴
+                            Missing</button>
+                        <button class="tab-btn" data-tab="risks" role="tab" aria-selected="false" id="tab-risks">⚠️
+                            Risks</button>
+                    </nav>
+
+                    <div class="tab-panel active" data-tab="strengths" role="tabpanel" aria-labelledby="tab-strengths">
+                        <div class="panel-card">
+                            <ul class="panel-list" id="strengths-list" aria-label="Strengths list"></ul>
+                        </div>
+                    </div>
+                    <div class="tab-panel" data-tab="gaps" role="tabpanel" aria-labelledby="tab-gaps">
+                        <div class="panel-card">
+                            <ul class="panel-list" id="gaps-list" aria-label="Missing elements list"></ul>
+                        </div>
+                    </div>
+                    <div class="tab-panel" data-tab="risks" role="tabpanel" aria-labelledby="tab-risks">
+                        <div class="panel-card">
+                            <ul class="panel-list" id="risks-list" aria-label="Top risks list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analyze Again -->
+                <div style="text-align: center; margin-top: 8px;">
+                    <button class="btn btn-secondary"
+                        onclick="document.getElementById('prd-textarea').scrollIntoView({behavior:'smooth'})"
+                        aria-label="Analyze another PRD">
+                        ↑ Analyze Another PRD
+                    </button>
+                </div>
+            </section>
+
+        </div><!-- /container -->
+    </main>
+
+    <!-- ── EXPORT BAR ── -->
+    <div class="export-bar" id="export-bar" role="toolbar" aria-label="Export options">
+        <div class="export-bar-inner">
+            <span class="export-bar-label">📄 Analysis complete — export your report</span>
+            <div class="export-actions">
+                <button class="btn btn-secondary" id="copy-markdown-btn" aria-label="Copy report as markdown">
+                    📋 Copy Markdown
+                </button>
+                <button class="btn btn-secondary" id="print-btn" aria-label="Print or save as PDF">
+                    🖨️ Save PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── TOAST ── -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="container">
+            <p>PRD Analyzer · Powered by <a href="https://ai.google.dev" target="_blank" rel="noopener">Google
+                    Gemini</a> · No data stored · Free to use</p>
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
